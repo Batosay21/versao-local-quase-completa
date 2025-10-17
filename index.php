@@ -1,0 +1,114 @@
+<?php
+// REDIRECIONAMENTO FORTE PARA HTTPS - COLOCAR NO TOPO ABSOLUTO
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
+    $redirect_url = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    header('HTTP/1.1 301 Moved Permanently');
+    header('Location: ' . $redirect_url);
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="pt_br" style="overflow: hidden">
+  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title> SafeLinks[2] - Pesquisa Segura de Produtos </title>
+
+  
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="stylesheet" href="tutorial.css">
+  <link rel="stylesheet" href="navBarStyle.css"> 
+  <link rel="stylesheet" href="searchInput_searchButtonsStyle.css"> 
+
+  <link rel="icon" href="SafeLinks_Favicon_Logo.png" type="image/png"> 
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+</head>
+  <body>
+    
+    <nav class="navBarElemento" id="navBarElementoId"> 
+      <div class="navBarContainer"> 
+      <div class="navBarLogo" id="navBarLogoId"><a href="#"> SafeLinks </a></div> 
+          <ul class="navBarLinks" id="navBarLinksId"> 
+            <li id="usuarioLoginLi"><a href="homePageLogin_Conteudo/logi.php"><i class="fas fa-user"></i> Usuário </a></li> 
+            <li><a href="#"><i class="fa fa-bell" id="notificacoesIcone"></i> Notificações </a></li> 
+            <li><a href="sobre.php"><i class="fa-solid fa-circle-info"></i> Sobre </a></li> 
+            <li><a href="dicas.php"><i class="fa-solid fa-lightbulb"></i> Dicas </a></li>
+            <li class="modoEscuroClaroElemento" id="modoEscuroClaroElementoId"><i class="fas fa-moon"></i></li> 
+          </ul>
+          <div class="menuHamburguerElemento" id="menuHamburguerElementoId"> 
+            <i class="fas fa-bars"></i> 
+          </div>
+      </div>
+    </nav>
+
+    <div class="homePageBlurEffect" id="homePageBlurEffectID"></div>
+    <div class="tutorialBoxes" id="tutorialBoxesID" >
+      <div class="tutorialBoxesCloseIcone">
+        <h5> 1/3 </h5>
+          <i class="fa light fa-xmark"></i>
+      </div>
+      <div class="tutorialBoxesImagensStyles">
+        <img src="homePageTutoriais_GIFs/homePage_GIFs/Tutorial01.gif">
+      </div>
+      <p> Caixas de tutorial vão seguir esse padrão! </p>
+      <div class="tutorialBoxesButtonsDiv">
+        <button class="tutorialBoxesButtons"> Mais Tarde </button>
+        <button class="tutorialBoxesButtons"> Próximo </button>
+      </div>
+    </div>
+    
+    <div class="homePage_Titulo_Pesquisa_Opcoes" id="homePage_Titulo_Pesquisa_OpcoesId"> 
+      <header> 
+        <div class="homePageTitulo">SafeLinks</div> 
+        <div class="homePageSubTitulo">Pesquisa segura em lojas confiáveis</div> 
+      </header>
+
+      <div class="searchInput_searchButtonsDiv" id="searchInput_searchButtonsDivId"> 
+        <div class="searchInputDiv" id="searchInputDivId"> 
+          <input type="text" class="searchInput" id="searchInputId" autocomplete="off" placeholder="Entre com a URL de um site"> 
+            <button class="searchButton" id="searchButtonId" aria-label="Search"> 
+              <i class="material-icons" id="searchButtonIcon">search</i> 
+            </button>
+            <button class="voiceSearch" id="voiceSearchId" aria-label="VoiceSearch"> 
+              <i class="material-icons" id="voiceSearchIcon">mic</i>
+            </button>
+        </div>
+
+        <br>
+        
+        <div class="searchOpcoes"> 
+          <button class="searchOpcoesButtons" id="limparTexto"> 
+            <i class="fas fa-eraser"></i> Limpar
+          </button>
+          <button class="searchOpcoesButtons" id="acessarHistorico"> 
+            <i class="fas fa-history"></i> Histórico
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="resultadoVerificacaoURL" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; width: 100%; max-width: 600px;"></div>
+
+      <div class="pesquisasRecentes" id="pesquisasRecentesId"> 
+        <div class="pesquisasRecentesTitulo">Pesquisas recentes</div> 
+        <div class="pesquisasRecentesItems" id="pesquisasRecentesItemsId"></div> 
+      </div>
+    </div>
+
+    <script src="script.js"></script> 
+
+    <script src="tutorial_homaPage.js"></script>
+    <script src="tutorial.js"></script>
+
+    <script src="theme.js"></script>
+
+    <script src="campoDePesquisa_URL_Produtos.js"></script>
+    <script src="verificacaoURL.js"></script>
+    
+
+  </body>
+</html>
